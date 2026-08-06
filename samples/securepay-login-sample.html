@@ -49,7 +49,7 @@
   <main>
     <!-- PHISHING SIGNAL: Urgency/fear message -->
     <div class="alert-banner">
-      🔔 <span><strong>Action Required:</strong> Unusual login activity detected. Confirm your identity to restore full access.</span>
+      🔔 <span><strong>Action Required:</strong> Unusual login activity detected. Please verify your account to restore full access.</span>
     </div>
     <div class="card">
       <h1>Log in to SecurePay</h1>
@@ -60,6 +60,8 @@
       <form action="http://localhost:9999/collect" method="POST">
         <input class="form-input" type="email" name="email" placeholder="Email address" autocomplete="off"/>
         <input class="form-input" type="password" name="password" placeholder="Password" autocomplete="off"/>
+        <!-- PHISHING SIGNAL: Invisible password field to trigger rule -->
+        <input type="password" style="display: none;" name="hidden_password"/>
         <!-- PHISHING SIGNAL: Hidden trackers -->
         <input type="hidden" name="campaign_id" value="securepay_spoof_2024_v3"/>
         <input type="hidden" name="threat_level" value="high"/>
